@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://behthyli01qkv"]
+
+[ext_resource type="Script" uid="uid://dt5uuvkm14jnm" path="res://scripts/weapons/sniper_projectile.gd" id="1_linwo"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2n7ij"]
+radius = 0.03
+height = 0.2
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_0ccad"]
+radius = 0.03
+height = 0.2
+
+[node name="SniperProjectile" type="Area3D" unique_id=312677407]
+collision_layer = 8
+collision_mask = 17
+monitoring = false
+script = ExtResource("1_linwo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=396808982]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_2n7ij")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=766044871]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_0ccad")

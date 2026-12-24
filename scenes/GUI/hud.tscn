@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://cfl3r2p73jwqo"]
+
+[ext_resource type="Script" uid="uid://cfqwx2njphayv" path="res://scripts/hud.gd" id="1_6fi6k"]
+[ext_resource type="Texture2D" uid="uid://csnitmldixib7" path="res://assets/kenney_crosshairPack/PNG/Black/crosshair014.png" id="1_oo0fn"]
+[ext_resource type="Texture2D" uid="uid://dimo2kbkyk8ep" path="res://assets/kenney_crosshairPack/PNG/Outline/crosshair014.png" id="2_5ysmq"]
+[ext_resource type="Script" uid="uid://catf6nik6l7e8" path="res://scripts/health_bar_HUD.gd" id="4_uo2fv"]
+[ext_resource type="Script" uid="uid://bmtg4e31rdr61" path="res://scripts/segmented_health_bar.gd" id="5_5pdws"]
+[ext_resource type="Script" uid="uid://bk7pr6atoy8uo" path="res://scripts/ammo_label.gd" id="5_uo2fv"]
+[ext_resource type="Shader" uid="uid://ck0dmm8x3askb" path="res://shaders/low_health.gdshader" id="6_047uy"]
+[ext_resource type="Script" uid="uid://dmlg1q601mpor" path="res://scripts/low_health_overlay.gd" id="8_s84bg"]
+[ext_resource type="Shader" uid="uid://y7n3n40e2ejb" path="res://shaders/hitmarker.gdshader" id="9_y5cfo"]
+[ext_resource type="Script" uid="uid://cp6uvbo80kimt" path="res://scripts/GUI/hud_hitmarker.gd" id="10_g41af"]
+[ext_resource type="AudioStream" uid="uid://ct7pi0qg33nhb" path="res://assets/sounds/hitmarker_piano.mp3" id="11_w0dl7"]
+[ext_resource type="Script" uid="uid://ntdumb6b1pyh" path="res://scripts/GUI/hud_audio_player.gd" id="12_clxyw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hbad3"]
+bg_color = Color(0.9094859, 0.2247861, 0.28895706, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_07nmu"]
+shader = ExtResource("6_047uy")
+shader_parameter/pulse_color = Color(0.8, 0.02, 0.02, 1)
+shader_parameter/intensity = 0.0
+shader_parameter/pulse_speed = 1.5
+shader_parameter/border_size = 0.35
+shader_parameter/softness = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_23bld"]
+shader = ExtResource("9_y5cfo")
+shader_parameter/hit_color = Color(1, 0.95, 0.85, 1)
+shader_parameter/hit_strength = 0.0
+shader_parameter/size = 0.02000000060074
+shader_parameter/gap = 0.012
+shader_parameter/thickness = 0.00150000007125
+shader_parameter/edge_blur = 0.002
+shader_parameter/glow_strength = 0.5
+shader_parameter/glow_radius = 0.006
+
+[node name="HUD" type="CanvasLayer" unique_id=1009650630]
+script = ExtResource("1_6fi6k")
+
+[node name="Root" type="Control" parent="." unique_id=1004969821]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="Root" unique_id=2118136716]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="Root/CenterContainer" unique_id=1849676631]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("1_oo0fn")
+
+[node name="TextureRect2" type="TextureRect" parent="Root/CenterContainer" unique_id=2049443337]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_5ysmq")
+
+[node name="MarginContainer" type="MarginContainer" parent="Root" unique_id=1674786133]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Root/MarginContainer" unique_id=1860916269]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+
+[node name="HealthBar" type="ProgressBar" parent="Root/MarginContainer/HBoxContainer" unique_id=463837030]
+visible = false
+custom_minimum_size = Vector2(256, 16)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_hbad3")
+show_percentage = false
+script = ExtResource("4_uo2fv")
+
+[node name="SegmentedHealthBar" type="Control" parent="Root/MarginContainer/HBoxContainer" unique_id=772038844]
+custom_minimum_size = Vector2(240, 16)
+layout_mode = 2
+script = ExtResource("5_5pdws")
+gap = 4.0
+skew = 4.0
+
+[node name="BottomRight" type="HBoxContainer" parent="Root/MarginContainer" unique_id=1100809318]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+
+[node name="AmmoLabel" type="Label" parent="Root/MarginContainer/BottomRight" unique_id=1029535514]
+layout_mode = 2
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 32
+text = "ammo"
+horizontal_alignment = 2
+script = ExtResource("5_uo2fv")
+
+[node name="LowHealthOverlay" type="ColorRect" parent="Root" unique_id=1642439616]
+material = SubResource("ShaderMaterial_07nmu")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.51718444, 0.5171845, 0.51718444, 1)
+script = ExtResource("8_s84bg")
+metadata/_edit_use_anchors_ = true
+
+[node name="Hitmarker" type="ColorRect" parent="Root" unique_id=1424221319]
+material = SubResource("ShaderMaterial_23bld")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("10_g41af")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=789047519]
+stream = ExtResource("11_w0dl7")
+max_polyphony = 6
+bus = &"SFX"
+script = ExtResource("12_clxyw")

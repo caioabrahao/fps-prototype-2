@@ -1,0 +1,182 @@
+[gd_scene format=3 uid="uid://duyqrp0kwj5x0"]
+
+[ext_resource type="Script" uid="uid://c3oongcgrjxju" path="res://scripts/GUI/pause_menu.gd" id="1_7li8l"]
+[ext_resource type="AudioStream" uid="uid://o76yht4nkce0" path="res://assets/sounds/ui/btn_hover.mp3" id="1_eblgy"]
+[ext_resource type="Script" uid="uid://douhtlr54p36i" path="res://scripts/GUI/sound_config_panel.gd" id="3_vfjpi"]
+[ext_resource type="AudioStream" uid="uid://dekka214fwknu" path="res://assets/sounds/hitmarker_soft.mp3" id="4_vfjpi"]
+[ext_resource type="Shader" uid="uid://dn8r3acls8hsf" path="res://shaders/crt_shader.gdshader" id="5_vvc10"]
+
+[sub_resource type="FontVariation" id="FontVariation_j3pel"]
+variation_embolden = 0.73
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wvb0v"]
+bg_color = Color(0.31764707, 0.49803922, 0.28235295, 1)
+skew = Vector2(0.5, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vfjpi"]
+shader = ExtResource("5_vvc10")
+shader_parameter/curvature = 0.12
+shader_parameter/scanline_strength = 0.0910000043225
+shader_parameter/scanline_count = 360.0
+shader_parameter/scanline_speed = 0.0
+shader_parameter/mask_strength = 0.2
+shader_parameter/mask_size = 4.1750001508125
+shader_parameter/chroma_offset = 1.0
+shader_parameter/vignette_strength = 0.6
+shader_parameter/brightness = 1.15
+shader_parameter/flicker = 0.02
+shader_parameter/noise_amount = 0.03
+shader_parameter/border_color = Color(0, 0, 0, 1)
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1073677744]
+script = ExtResource("1_7li8l")
+
+[node name="Control" type="Control" parent="." unique_id=1428883267]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=1139353472]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer" unique_id=1851969451]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Title" type="Label" parent="Control/MarginContainer/VBoxContainer" unique_id=2125534788]
+layout_mode = 2
+theme_override_fonts/font = SubResource("FontVariation_j3pel")
+theme_override_font_sizes/font_size = 48
+text = "SILLY PROTOTYPE GAME"
+
+[node name="Buttons" type="VBoxContainer" parent="Control/MarginContainer/VBoxContainer" unique_id=1355003751]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 16
+
+[node name="ResumeBtn" type="Button" parent="Control/MarginContainer/VBoxContainer/Buttons" unique_id=120393102]
+layout_mode = 2
+theme_override_sounds/hover_sound = ExtResource("1_eblgy")
+text = "RESUME"
+
+[node name="OptionsBtn" type="Button" parent="Control/MarginContainer/VBoxContainer/Buttons" unique_id=641598044]
+layout_mode = 2
+theme_override_sounds/hover_sound = ExtResource("1_eblgy")
+text = "OPTIONS"
+
+[node name="QuitBtn" type="Button" parent="Control/MarginContainer/VBoxContainer/Buttons" unique_id=1801570811]
+layout_mode = 2
+theme_override_sounds/hover_sound = ExtResource("1_eblgy")
+text = "QUIT
+"
+
+[node name="SoundConfigPanel" type="Panel" parent="Control" unique_id=1165239049]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wvb0v")
+script = ExtResource("3_vfjpi")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/SoundConfigPanel" unique_id=711346384]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 32
+
+[node name="Title" type="Label" parent="Control/SoundConfigPanel/VBoxContainer" unique_id=768152811]
+layout_mode = 2
+theme_override_fonts/font = SubResource("FontVariation_j3pel")
+theme_override_font_sizes/font_size = 48
+text = "SOUND CONFIGS"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/SoundConfigPanel/VBoxContainer" unique_id=1635614470]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/SoundConfigPanel/VBoxContainer/VBoxContainer" unique_id=1640586734]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "MASTER"
+
+[node name="MasterSlider" type="HSlider" parent="Control/SoundConfigPanel/VBoxContainer/VBoxContainer" unique_id=2115270634]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 0.5
+
+[node name="Label2" type="Label" parent="Control/SoundConfigPanel/VBoxContainer/VBoxContainer" unique_id=770757502]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "SFX"
+
+[node name="SFXSlider" type="HSlider" parent="Control/SoundConfigPanel/VBoxContainer/VBoxContainer" unique_id=1977331494]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 0.5
+
+[node name="LabelUI" type="Label" parent="Control/SoundConfigPanel/VBoxContainer/VBoxContainer" unique_id=1976561617]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "UI"
+
+[node name="UISlider" type="HSlider" parent="Control/SoundConfigPanel/VBoxContainer/VBoxContainer" unique_id=2092267439]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 0.5
+
+[node name="BackBtn" type="Button" parent="Control/SoundConfigPanel/VBoxContainer" unique_id=1261776012]
+layout_mode = 2
+theme_override_sounds/hover_sound = ExtResource("1_eblgy")
+text = "GO BACK"
+
+[node name="PreviewPlayer" type="AudioStreamPlayer" parent="Control/SoundConfigPanel" unique_id=486682765]
+stream = ExtResource("4_vfjpi")
+bus = &"UI"
+
+[node name="CRTShader" type="ColorRect" parent="Control" unique_id=1577234401]
+visible = false
+material = SubResource("ShaderMaterial_vfjpi")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

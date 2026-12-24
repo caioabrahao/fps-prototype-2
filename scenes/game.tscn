@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cl7a1sk4y43jp"]
+
+[ext_resource type="Script" uid="uid://ug5g0f3jf4xm" path="res://scripts/game_manager.gd" id="1_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://cshtfnimiooe5" path="res://scenes/protomap.tscn" id="2_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://pcis4qoi6n6f" path="res://scenes/death_screen.tscn" id="3_lnu2h"]
+
+[node name="Game" type="Node3D" unique_id=1307273783]
+script = ExtResource("1_yqjtg")
+
+[node name="Map" parent="." unique_id=489426682 instance=ExtResource("2_lnu2h")]
+
+[node name="RespawnTimer" type="Timer" parent="." unique_id=669378906]
+wait_time = 3.0
+one_shot = true
+
+[node name="DeathScreen" parent="." unique_id=1714312996 instance=ExtResource("3_lnu2h")]
+visible = false

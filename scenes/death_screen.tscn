@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://pcis4qoi6n6f"]
+
+[ext_resource type="Script" uid="uid://dn62aea13ty25" path="res://scripts/death_screen.gd" id="1_uyutr"]
+
+[node name="DeathScreen" type="CanvasLayer" unique_id=1714312996]
+script = ExtResource("1_uyutr")
+
+[node name="Control" type="Control" parent="." unique_id=197278786]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=67176393]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -70.0
+offset_top = -20.0
+offset_right = 70.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="Control/VBoxContainer" unique_id=1892567548]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "RESPAWNING IN..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TimerLabel" type="Label" parent="Control/VBoxContainer" unique_id=2043799460]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "time"
+horizontal_alignment = 1
+vertical_alignment = 1

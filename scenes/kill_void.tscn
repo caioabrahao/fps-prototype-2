@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cfx2suqfx365d"]
+
+[ext_resource type="Script" uid="uid://7y48ppa5711p" path="res://scripts/kill_void.gd" id="1_p8n8g"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_yr4am"]
+
+[node name="KillVoid" type="Area3D" unique_id=647544874]
+collision_layer = 0
+collision_mask = 22
+script = ExtResource("1_p8n8g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=565113791]
+shape = SubResource("WorldBoundaryShape3D_yr4am")

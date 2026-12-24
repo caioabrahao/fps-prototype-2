@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://36le81borjym"]
+
+[ext_resource type="Script" uid="uid://ug5g0f3jf4xm" path="res://scripts/game_manager.gd" id="1_tfo8a"]
+[ext_resource type="PackedScene" uid="uid://pcis4qoi6n6f" path="res://scenes/death_screen.tscn" id="2_q2fdx"]
+[ext_resource type="PackedScene" uid="uid://th6hofv2ujnk" path="res://scenes/maps/mission_prototype_map.tscn" id="3_rhauq"]
+[ext_resource type="Script" uid="uid://c0y3ox5l25j5x" path="res://scripts/components/enemy_wave_manager.gd" id="4_q2fdx"]
+[ext_resource type="Script" uid="uid://x458lt0p84kb" path="res://scripts/resources/enemy_wave.gd" id="5_rhauq"]
+[ext_resource type="PackedScene" uid="uid://sugyx3rrx3b2" path="res://scenes/characters/manequin.tscn" id="6_c4gxd"]
+[ext_resource type="PackedScene" uid="uid://dlg2eci7n48mi" path="res://scenes/evil_cube.tscn" id="7_xpocq"]
+
+[sub_resource type="Resource" id="Resource_c4gxd"]
+script = ExtResource("5_rhauq")
+enemy_scene = ExtResource("6_c4gxd")
+count = 7
+metadata/_custom_type_script = "uid://x458lt0p84kb"
+
+[sub_resource type="Resource" id="Resource_xpocq"]
+script = ExtResource("5_rhauq")
+enemy_scene = ExtResource("7_xpocq")
+metadata/_custom_type_script = "uid://x458lt0p84kb"
+
+[sub_resource type="Resource" id="Resource_ium0k"]
+script = ExtResource("5_rhauq")
+enemy_scene = ExtResource("6_c4gxd")
+metadata/_custom_type_script = "uid://x458lt0p84kb"
+
+[node name="MissionPrototype" type="Node3D" unique_id=639062990]
+script = ExtResource("1_tfo8a")
+
+[node name="RespawnTimer" type="Timer" parent="." unique_id=1017613651]
+wait_time = 3.0
+one_shot = true
+
+[node name="DeathScreen" parent="." unique_id=1714312996 instance=ExtResource("2_q2fdx")]
+visible = false
+
+[node name="Map" parent="." unique_id=1636361118 instance=ExtResource("3_rhauq")]
+
+[node name="EnemyWaveManager" type="Node" parent="." unique_id=1311726713 node_paths=PackedStringArray("spawn_points")]
+script = ExtResource("4_q2fdx")
+waves = Array[ExtResource("5_rhauq")]([SubResource("Resource_c4gxd"), SubResource("Resource_xpocq"), SubResource("Resource_ium0k")])
+spawn_points = [NodePath("EnemySpawer")]
+metadata/_custom_type_script = "uid://c0y3ox5l25j5x"
+
+[node name="EnemySpawer" type="Marker3D" parent="EnemyWaveManager" unique_id=82275182]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6000004, 0.6, 6.1000004)

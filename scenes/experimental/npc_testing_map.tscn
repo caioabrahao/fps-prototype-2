@@ -1,0 +1,172 @@
+[gd_scene format=3 uid="uid://83wcdlt318bp"]
+
+[ext_resource type="Shader" uid="uid://dlagncyk0kpyb" path="res://shaders/anime_sky_shader.gdshader" id="1_3id5o"]
+[ext_resource type="Material" uid="uid://clp1jccogjwv3" path="res://assets/materials/prototype/dark_grid.tres" id="1_ggqgh"]
+[ext_resource type="PackedScene" uid="uid://bd2o2c4bap0p4" path="res://scenes/characters/sniper_npc.tscn" id="2_5u43h"]
+[ext_resource type="Texture2D" uid="uid://c1hgjtxabqj00" path="res://assets/textures/fractal_perlin_noise.png" id="2_p6vq8"]
+[ext_resource type="PackedScene" uid="uid://r5ek8vev7ltp" path="res://scenes/player.tscn" id="3_23bld"]
+[ext_resource type="Material" uid="uid://b22af8c2allm5" path="res://assets/materials/prototype/wall_orange.tres" id="5_cfakd"]
+[ext_resource type="PackedScene" uid="uid://deb1s4ymatoqx" path="res://experimental/ranged_enemy.tscn" id="6_yrofa"]
+
+[sub_resource type="Gradient" id="Gradient_0k5jc"]
+offsets = PackedFloat32Array(0.529148, 0.60089684)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_yrofa"]
+noise_type = 3
+frequency = 0.02
+fractal_lacunarity = 3.35
+domain_warp_enabled = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_cfakd"]
+noise = SubResource("FastNoiseLite_yrofa")
+color_ramp = SubResource("Gradient_0k5jc")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_enqsn"]
+shader = ExtResource("1_3id5o")
+shader_parameter/back_color_top = Color(0.12, 0.4, 0.66, 1)
+shader_parameter/back_color_bottom = Color(0.5974409, 0.8558787, 0.97690445, 1)
+shader_parameter/sun_size = 0.001
+shader_parameter/sun_softness = 0.1
+shader_parameter/sun_glow_size = 0.2
+shader_parameter/sun_color = Color(1, 1, 0.69803923, 1)
+shader_parameter/sun_glow_color = Color(1, 1, 1, 0.15)
+shader_parameter/hor_height_min = 0.05
+shader_parameter/hor_height_max = 0.2
+shader_parameter/hor_color_mix = Color(1, 1, 1, 0.125)
+shader_parameter/hor_color_add = Color(1, 1, 1, 0.125)
+shader_parameter/cloud_hor_tex = SubResource("NoiseTexture2D_cfakd")
+shader_parameter/cloud_hor_start = 0.49900002044262
+shader_parameter/cloud_hor_end = 0.56700002041273
+shader_parameter/cloud_hor_scale = Vector2(2, 2)
+shader_parameter/cloud_top_tex = ExtResource("2_p6vq8")
+shader_parameter/cloud_top_start = 0.6
+shader_parameter/cloud_top_end = 0.7
+shader_parameter/cloud_top_scale = 0.5
+shader_parameter/clouds_power = 3.0
+shader_parameter/cloud_transtion_start = 0.8
+shader_parameter/cloud_transtion_end = 0.9
+shader_parameter/cloud_color_bright = Color(1, 1, 1, 1)
+shader_parameter/cloud_color_dark = Color(0.8, 0.9, 1, 1)
+shader_parameter/cloud_color_edges_mix = Color(1, 1, 1, 1)
+shader_parameter/cloud_color_edges_add = Color(1, 1, 1, 1)
+shader_parameter/cloud_edges = 0.9
+shader_parameter/hor_speed = 0.015
+shader_parameter/hor_layer0_speed_mult = 0.05
+shader_parameter/hor_layer1_speed_mult = 0.1
+shader_parameter/top_speed = 0.05
+
+[sub_resource type="Sky" id="Sky_23uf4"]
+sky_material = SubResource("ShaderMaterial_enqsn")
+
+[sub_resource type="Environment" id="Environment_23bld"]
+background_mode = 2
+sky = SubResource("Sky_23uf4")
+ambient_light_source = 3
+tonemap_mode = 4
+ssao_enabled = true
+glow_enabled = true
+fog_mode = 1
+fog_density = 1.0
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_5u43h"]
+vertices = PackedVector3Array(4.5, 0.3, 2.25, 5, 0.3, 3.25, 6, 0.3, 3.5, 9.25, 0.3, 4, 9.25, 0.3, -9.25, 6, 0.55, 4, -9.25, 0.3, -9.25, -3.75, 0.3, 2.25, -9.25, 0.3, 9.25, -4.25, 0.3, 9.25, -4.25, 0.3, 2.75, 5.75, 0.55, 4.75, 5.75, 0.55, 8.25, 6.25, 0.3, 9.25, 9.25, 0.3, 9.25, 3.75, 1.3, 4.75, 3.25, 1.3, 3.75, -2.75, 1.3, 3.75, -2.75, 1.3, 9.25, 3.25, 1.3, 9.25, 3.75, 1.3, 8.25)
+polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Array(3, 0, 4), PackedInt32Array(3, 5, 2), PackedInt32Array(0, 7, 4), PackedInt32Array(4, 7, 6), PackedInt32Array(9, 8, 10), PackedInt32Array(10, 8, 6), PackedInt32Array(7, 10, 6), PackedInt32Array(5, 3, 11), PackedInt32Array(11, 3, 12), PackedInt32Array(12, 3, 13), PackedInt32Array(13, 3, 14), PackedInt32Array(20, 19, 15), PackedInt32Array(15, 19, 16), PackedInt32Array(16, 19, 18), PackedInt32Array(16, 18, 17), PackedInt32Array(15, 11, 20), PackedInt32Array(20, 11, 12)]
+agent_height = 1.8
+agent_radius = 0.7
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_ur7pv"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_d2wvv"]
+material = ExtResource("1_ggqgh")
+size = Vector2(1000, 1000)
+
+[node name="NPCTestingMap" type="Node3D" unique_id=1898352498]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=771568556]
+environment = SubResource("Environment_23bld")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1787120385]
+transform = Transform3D(0.5315145, 0.31282094, -0.78716916, 0.13334173, 0.8868207, 0.44245797, 0.83648825, -0.34013537, 0.429646, 0, 0, 0)
+light_color = Color(0.98784333, 0.9058978, 0.880345, 1)
+shadow_enabled = true
+
+[node name="SniperNPC" parent="." unique_id=1354550836 instance=ExtResource("2_5u43h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18089366, 0)
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1297400500]
+navigation_mesh = SubResource("NavigationMesh_5u43h")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="NavigationRegion3D" unique_id=890697971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D" unique_id=1660248300]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+size = Vector3(20, 0.2, 20)
+material = ExtResource("1_ggqgh")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D" unique_id=1465556324]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.49999997, 6.5)
+size = Vector3(7.5, 1, 7)
+material = ExtResource("1_ggqgh")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D" unique_id=772945238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.3, 3.5)
+size = Vector3(2, 1, 1)
+material = ExtResource("5_cfakd")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D" unique_id=284389806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0.8, 3)
+size = Vector3(2, 2, 2)
+material = ExtResource("5_cfakd")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D" unique_id=782995721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.45, 0.5, 5)
+size = Vector3(3.1000001, 1.4, 2)
+material = ExtResource("5_cfakd")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D" unique_id=1148252656]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 0.3, 2)
+size = Vector3(1, 1, 2)
+material = ExtResource("5_cfakd")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D" unique_id=15485242]
+transform = Transform3D(0.9659258, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.9659258, 20.242134, 0.59956056, -0.013571739)
+size = Vector3(1, 1.5991211, 2)
+material = ExtResource("5_cfakd")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D" unique_id=1680384567]
+transform = Transform3D(0.50389427, 0, 0.8637655, 0, 1, 0, -0.8637655, 0, 0.50389427, 18.850658, 1.076123, -1.861514)
+size = Vector3(1, 2.552246, 2)
+material = ExtResource("5_cfakd")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D" unique_id=1063155873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.5, 8)
+size = Vector3(4, 3, 4)
+material = ExtResource("1_ggqgh")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D" unique_id=1871751410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1, 4.5)
+size = Vector3(4, 2, 3)
+material = ExtResource("1_ggqgh")
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="NavigationRegion3D/CSGCombiner3D" unique_id=1548882487]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 4.9999995, 0, 4)
+polygon = PackedVector2Array(-1, 0, 1, 0, 1, 1)
+depth = 5.0
+material = ExtResource("1_ggqgh")
+
+[node name="Player" parent="." unique_id=287635673 instance=ExtResource("3_23bld")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 3, 8)
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=1567058144]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=630373761]
+shape = SubResource("WorldBoundaryShape3D_ur7pv")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1454984968]
+mesh = SubResource("PlaneMesh_d2wvv")
+
+[node name="RangedEnemy" parent="." unique_id=1935233268 instance=ExtResource("6_yrofa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -5.0180426)

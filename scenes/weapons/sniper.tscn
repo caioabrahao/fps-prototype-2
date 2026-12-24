@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cr5u8a2ge5a0a"]
+
+[ext_resource type="Script" uid="uid://ch7q7tstpjaoy" path="res://scripts/weapons/sniper.gd" id="1_aip7g"]
+[ext_resource type="PackedScene" uid="uid://d2gjtboxxiv6a" path="res://assets/models/blasterE.glb" id="1_wpcbb"]
+[ext_resource type="Script" uid="uid://d3dndwfhh0uts" path="res://scripts/muzzle_flash.gd" id="2_aip7g"]
+[ext_resource type="Texture2D" uid="uid://bxboac1l1qfrk" path="res://assets/sprites/muzzle_flash.png" id="2_ohs8w"]
+
+[node name="Sniper" type="Node3D" unique_id=985635319]
+script = ExtResource("1_aip7g")
+
+[node name="blasterE2" parent="." unique_id=276534963 instance=ExtResource("1_wpcbb")]
+
+[node name="Muzzle" type="Node3D" parent="." unique_id=2005946817]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15049458, 0.045148373, 0.5501411)
+script = ExtResource("2_aip7g")
+
+[node name="Sprite3D" type="Sprite3D" parent="Muzzle" unique_id=118313887]
+visible = false
+pixel_size = 0.0005
+texture = ExtResource("2_ohs8w")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Muzzle" unique_id=157806485]
+visible = false
+light_color = Color(1, 1, 0.84313726, 1)
+light_energy = 0.5
+omni_range = 1.0
+
+[node name="Marker3D" type="Marker3D" parent="Muzzle" unique_id=1810252091]

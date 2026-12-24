@@ -1,0 +1,389 @@
+[gd_scene format=3 uid="uid://sugyx3rrx3b2"]
+
+[ext_resource type="Script" uid="uid://bej1uw33nc4q6" path="res://scripts/manequin.gd" id="1_o43hb"]
+[ext_resource type="Script" uid="uid://cqsb0tc228kn7" path="res://scripts/hurtbox.gd" id="3_28esd"]
+[ext_resource type="Script" uid="uid://d3akq32m2nh2d" path="res://scripts/health_component.gd" id="3_devq1"]
+[ext_resource type="PackedScene" uid="uid://dcwga6gs5hkdc" path="res://scenes/health_bar.tscn" id="4_kef65"]
+[ext_resource type="PackedScene" uid="uid://dbyb1obffmb5" path="res://assets/models/female_manequin/Mannequin_F.glb" id="7_00bnk"]
+[ext_resource type="AnimationLibrary" uid="uid://betm6qatlxodt" path="res://animations/UAL2_RM.res" id="7_5li8e"]
+[ext_resource type="Script" uid="uid://dqmww4jdd5hpt" path="res://scripts/components/manequin_AI.gd" id="7_mvm1j"]
+[ext_resource type="AnimationLibrary" uid="uid://d0edt78gxba4f" path="res://animations/UAL1_RM.res" id="7_qhry4"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xo4yg"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_5pdws"]
+radius = 9.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1mkp6"]
+radius = 0.15
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_00bnk"]
+radius = 0.25
+height = 0.8288574
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nrdt7"]
+radius = 0.12
+height = 0.5
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_y4ty5"]
+animation = &"UAL2_RM/Zombie_Walk_Fwd"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5li8e"]
+animation = &"UAL1_RM/Sprint"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_ohsu4"]
+filter_enabled = true
+filters = ["Armature/Skeleton3D:Head", "Armature/Skeleton3D:clavicle_l", "Armature/Skeleton3D:clavicle_r", "Armature/Skeleton3D:hand_l", "Armature/Skeleton3D:hand_r", "Armature/Skeleton3D:index_01_l", "Armature/Skeleton3D:index_01_r", "Armature/Skeleton3D:index_02_l", "Armature/Skeleton3D:index_02_r", "Armature/Skeleton3D:index_03_l", "Armature/Skeleton3D:index_03_r", "Armature/Skeleton3D:index_04_leaf_r", "Armature/Skeleton3D:lowerarm_l", "Armature/Skeleton3D:lowerarm_r", "Armature/Skeleton3D:middle_01_l", "Armature/Skeleton3D:middle_01_r", "Armature/Skeleton3D:middle_02_l", "Armature/Skeleton3D:middle_02_r", "Armature/Skeleton3D:middle_03_l", "Armature/Skeleton3D:middle_03_r", "Armature/Skeleton3D:middle_04_leaf_r", "Armature/Skeleton3D:neck_01", "Armature/Skeleton3D:pinky_01_l", "Armature/Skeleton3D:pinky_01_r", "Armature/Skeleton3D:pinky_02_l", "Armature/Skeleton3D:pinky_02_r", "Armature/Skeleton3D:pinky_03_l", "Armature/Skeleton3D:pinky_03_r", "Armature/Skeleton3D:pinky_04_leaf_r", "Armature/Skeleton3D:ring_01_l", "Armature/Skeleton3D:ring_01_r", "Armature/Skeleton3D:ring_02_l", "Armature/Skeleton3D:ring_02_r", "Armature/Skeleton3D:ring_03_l", "Armature/Skeleton3D:ring_03_r", "Armature/Skeleton3D:ring_04_leaf_r", "Armature/Skeleton3D:spine_02", "Armature/Skeleton3D:spine_03", "Armature/Skeleton3D:thumb_01_l", "Armature/Skeleton3D:thumb_01_r", "Armature/Skeleton3D:thumb_02_l", "Armature/Skeleton3D:thumb_02_r", "Armature/Skeleton3D:thumb_03_l", "Armature/Skeleton3D:thumb_03_r", "Armature/Skeleton3D:upperarm_l", "Armature/Skeleton3D:upperarm_r"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_82d5n"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_qhry4"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_sspqk"]
+graph_offset = Vector2(-514.51294, 51.55429)
+nodes/output/position = Vector2(980, 140)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_5li8e")
+nodes/Animation/position = Vector2(80, 140)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_qhry4")
+nodes/TimeScale/position = Vector2(438.43143, 209.3663)
+nodes/Blend2/node = SubResource("AnimationNodeBlend2_ohsu4")
+nodes/Blend2/position = Vector2(740, 240)
+"nodes/Animation 2/node" = SubResource("AnimationNodeAnimation_y4ty5")
+"nodes/Animation 2/position" = Vector2(20, 420)
+"nodes/TimeScale 2/node" = SubResource("AnimationNodeTimeScale_82d5n")
+"nodes/TimeScale 2/position" = Vector2(440, 420)
+node_connections = [&"output", 0, &"Blend2", &"TimeScale", 0, &"Animation", &"Blend2", 0, &"TimeScale", &"Blend2", 1, &"TimeScale 2", &"TimeScale 2", 0, &"Animation 2"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_00bnk"]
+animation = &"UAL2_RM/Zombie_Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2511i"]
+animation = &"UAL2_RM/Zombie_Scratch"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mvm1j"]
+animation = &"UAL2_RM/Zombie_Walk_Fwd"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_5li8e"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_qhry4"]
+graph_offset = Vector2(396.4403, 25.888123)
+nodes/output/position = Vector2(1300, 80)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_5li8e")
+nodes/TimeScale/position = Vector2(1080, 60)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_mvm1j")
+nodes/Animation/position = Vector2(720, 100)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_w2ibu"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_i1mx4"]
+xfade_time = 0.2
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_abpmk"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6nipx"]
+xfade_time = 0.3
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1yb2b"]
+xfade_time = 0.3
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_elknm"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4wwqs"]
+xfade_time = 0.3
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_82d5n"]
+xfade_time = 0.4
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_y4ty5"]
+xfade_time = 0.5
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ohsu4"]
+xfade_time = 0.7
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5li8e"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qhry4"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_00bnk"]
+states/End/position = Vector2(1722, 104)
+states/Jog/node = SubResource("AnimationNodeBlendTree_sspqk")
+states/Jog/position = Vector2(1306, 517)
+states/Start/position = Vector2(177, 154)
+states/UAL2_Zombie_Idle/node = SubResource("AnimationNodeAnimation_00bnk")
+states/UAL2_Zombie_Idle/position = Vector2(517, 469)
+states/UAL2_Zombie_Scratch/node = SubResource("AnimationNodeAnimation_2511i")
+states/UAL2_Zombie_Scratch/position = Vector2(855, 23)
+states/Walk/node = SubResource("AnimationNodeBlendTree_qhry4")
+states/Walk/position = Vector2(905, 291)
+transitions = ["Start", "UAL2_Zombie_Idle", SubResource("AnimationNodeStateMachineTransition_w2ibu"), "UAL2_Zombie_Scratch", "UAL2_Zombie_Idle", SubResource("AnimationNodeStateMachineTransition_i1mx4"), "UAL2_Zombie_Idle", "UAL2_Zombie_Scratch", SubResource("AnimationNodeStateMachineTransition_abpmk"), "UAL2_Zombie_Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_6nipx"), "Walk", "UAL2_Zombie_Idle", SubResource("AnimationNodeStateMachineTransition_1yb2b"), "Walk", "UAL2_Zombie_Scratch", SubResource("AnimationNodeStateMachineTransition_elknm"), "UAL2_Zombie_Scratch", "Walk", SubResource("AnimationNodeStateMachineTransition_4wwqs"), "Jog", "UAL2_Zombie_Scratch", SubResource("AnimationNodeStateMachineTransition_82d5n"), "Walk", "Jog", SubResource("AnimationNodeStateMachineTransition_y4ty5"), "Jog", "Walk", SubResource("AnimationNodeStateMachineTransition_ohsu4"), "Jog", "UAL2_Zombie_Idle", SubResource("AnimationNodeStateMachineTransition_5li8e"), "UAL2_Zombie_Idle", "Jog", SubResource("AnimationNodeStateMachineTransition_qhry4")]
+graph_offset = Vector2(-359, 79)
+
+[node name="Manequin" type="CharacterBody3D" unique_id=1891093616]
+collision_layer = 4
+script = ExtResource("1_o43hb")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1614499123]
+avoidance_enabled = true
+radius = 0.4
+max_speed = 5.0
+debug_enabled = true
+
+[node name="ManequinAIComponent" type="Node" parent="." unique_id=1304217457]
+script = ExtResource("7_mvm1j")
+metadata/_custom_type_script = "uid://dqmww4jdd5hpt"
+
+[node name="BodyCollider" type="CollisionShape3D" parent="." unique_id=163756038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_xo4yg")
+debug_color = Color(0.64650196, 0.5176609, 0.18992817, 0.41960785)
+
+[node name="HealthComponent" type="Node" parent="." unique_id=760141340]
+script = ExtResource("3_devq1")
+metadata/_custom_type_script = "uid://d3akq32m2nh2d"
+
+[node name="HealthBar" parent="." unique_id=902422071 instance=ExtResource("4_kef65")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="DetectionArea" type="Area3D" parent="." unique_id=516255298]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionArea" unique_id=961202342]
+shape = SubResource("SphereShape3D_5pdws")
+
+[node name="MannequinModel" parent="." unique_id=1382777939 instance=ExtResource("7_00bnk")]
+
+[node name="Skeleton3D" parent="MannequinModel/Armature" parent_id_path=PackedInt32Array(1382777939, 1677777163) index="0" unique_id=1493678049]
+bones/1/position = Vector3(-0.0005000006, 0.15849294, 0.7899792)
+bones/1/rotation = Quaternion(0.77775526, 0.062108517, 0.04597355, 0.62379944)
+bones/3/rotation = Quaternion(0.35334206, -0.15008906, 0.08926142, 0.9190512)
+bones/4/rotation = Quaternion(0.1947963, -0.113838665, -0.008466527, 0.9741784)
+bones/5/rotation = Quaternion(-0.13612822, 0.04776364, 0.019952318, 0.989338)
+bones/6/rotation = Quaternion(-0.06237902, 0.05779977, -0.014551777, 0.99627125)
+bones/7/rotation = Quaternion(-0.6351442, -0.34650764, -0.3771515, 0.5781705)
+bones/8/rotation = Quaternion(0.18912044, 0.573553, -0.65803224, 0.4497377)
+bones/9/rotation = Quaternion(0.17444967, -0.5675442, 0.12138103, 0.79544175)
+bones/10/rotation = Quaternion(-0.15480597, 0.2677987, -0.22987053, 0.92275596)
+bones/11/rotation = Quaternion(-0.016379545, 0.7039992, 0.09224972, 0.70399356)
+bones/12/rotation = Quaternion(0.25958365, 0.015016492, -0.0040434613, 0.9655954)
+bones/13/rotation = Quaternion(0.30391496, 1.6598095e-08, -1.5364303e-07, 0.9526992)
+bones/15/rotation = Quaternion(-0.114723444, 0.70388335, 0.011475824, 0.700896)
+bones/16/rotation = Quaternion(0.2596028, -0.0049458486, 0.002897515, 0.9656985)
+bones/17/rotation = Quaternion(0.30391514, -0.00034333178, -0.0010762818, 0.9526985)
+bones/19/rotation = Quaternion(-0.07024456, 0.68691427, -0.21172673, 0.6916548)
+bones/20/rotation = Quaternion(0.26003855, -0.051470228, 0.013247559, 0.9641345)
+bones/21/rotation = Quaternion(0.3047983, 0.00018579398, 0.000580183, 0.9524168)
+bones/23/rotation = Quaternion(-0.16797182, 0.6970933, -0.052660942, 0.69503474)
+bones/24/rotation = Quaternion(0.2682588, -0.012053221, 0.0033714199, 0.96326566)
+bones/25/rotation = Quaternion(0.31396106, -0.0003350833, -0.0010131717, 0.94943535)
+bones/27/rotation = Quaternion(0.30178487, 0.92987436, 0.20620365, 0.04170927)
+bones/28/rotation = Quaternion(-0.10766679, -7.880617e-05, 3.9893053e-05, 0.9941871)
+bones/29/rotation = Quaternion(0.23840426, -4.886697e-05, -0.0005392209, 0.9711659)
+bones/31/rotation = Quaternion(-0.6355406, 0.35167852, 0.38393873, 0.5700889)
+bones/32/rotation = Quaternion(0.10462711, -0.591475, 0.6651863, 0.4435513)
+bones/33/rotation = Quaternion(0.4158203, 0.05923066, -0.02173075, 0.9072558)
+bones/34/rotation = Quaternion(-0.08213917, 0.033573158, 0.0850398, 0.9924184)
+bones/35/rotation = Quaternion(-0.01734648, -0.7035756, -0.09833476, 0.70357007)
+bones/36/rotation = Quaternion(0.27601427, -0.015662171, 0.0044990433, 0.9610154)
+bones/37/rotation = Quaternion(0.32296228, 9.362294e-09, 8.9940585e-08, 0.94641185)
+bones/38/rotation = Quaternion(1.5238884e-15, 1, 4.6566093e-10, -3.6588779e-06)
+bones/39/rotation = Quaternion(-0.12110655, -0.703428, -0.013284817, 0.700247)
+bones/40/rotation = Quaternion(0.27603832, 0.0049591023, -0.0029990205, 0.96112925)
+bones/41/rotation = Quaternion(0.32296193, 0.00036482338, 0.0010690753, 0.9464114)
+bones/42/rotation = Quaternion(-5.646129e-09, 1, 3.4924896e-09, -3.6524748e-06)
+bones/43/rotation = Quaternion(-0.06940024, -0.6878519, 0.20632732, 0.69243944)
+bones/44/rotation = Quaternion(0.27564397, 0.055230312, -0.015002194, 0.9595546)
+bones/45/rotation = Quaternion(0.32296234, -0.00019679847, -0.0005768035, 0.9464117)
+bones/46/rotation = Quaternion(-1.8160812e-08, 1, -5.704348e-09, -3.6508452e-06)
+bones/47/rotation = Quaternion(-0.17260504, -0.6965124, 0.053832907, 0.69439185)
+bones/48/rotation = Quaternion(0.27602872, 0.012111083, -0.0034910394, 0.9610667)
+bones/49/rotation = Quaternion(0.32296222, 0.0003446604, 0.0010099104, 0.94641125)
+bones/50/rotation = Quaternion(-1.11758744e-08, 1, -9.312895e-10, -3.6517763e-06)
+bones/51/rotation = Quaternion(-0.30528358, 0.9287316, 0.20635922, -0.040932618)
+bones/52/rotation = Quaternion(-0.11462191, 7.908792e-05, -3.960413e-05, 0.9934093)
+bones/53/rotation = Quaternion(0.25354445, 5.73016e-05, 0.0005383948, 0.9673236)
+bones/55/rotation = Quaternion(0.87392396, -0.007744633, 0.00095490634, 0.48600027)
+bones/56/rotation = Quaternion(0.41806933, 0.10605859, -0.049231544, 0.90085834)
+bones/57/rotation = Quaternion(-0.516836, -0.14696209, 0.006568593, 0.8433502)
+bones/58/rotation = Quaternion(-0.00013715113, 0.9643068, -0.26478708, -0.0004994202)
+bones/60/rotation = Quaternion(0.95116615, -0.16277039, 0.020069165, 0.26150727)
+bones/61/rotation = Quaternion(0.4866295, 0.171619, -0.09815368, 0.85094327)
+bones/62/rotation = Quaternion(-0.72693294, 0.06723026, -0.07809729, 0.67893255)
+bones/63/rotation = Quaternion(-0.00013717513, 0.9643068, -0.26478708, -0.0004994312)
+
+[node name="Head" type="BoneAttachment3D" parent="MannequinModel/Armature/Skeleton3D" index="1" unique_id=654273836]
+bone_name = "Head"
+bone_idx = 6
+
+[node name="Hurtbox" type="Area3D" parent="MannequinModel/Armature/Skeleton3D/Head" unique_id=1985636272]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_28esd")
+damage_multiplier = 2.0
+is_critical = true
+metadata/_custom_type_script = "uid://cqsb0tc228kn7"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MannequinModel/Armature/Skeleton3D/Head/Hurtbox" unique_id=182699149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.10726559, 0.0144398995)
+shape = SubResource("SphereShape3D_1mkp6")
+
+[node name="Torso" type="BoneAttachment3D" parent="MannequinModel/Armature/Skeleton3D" index="2" unique_id=898380594]
+bone_name = "spine_01"
+bone_idx = 2
+
+[node name="Hurtbox" type="Area3D" parent="MannequinModel/Armature/Skeleton3D/Torso" unique_id=1614116188]
+transform = Transform3D(0.9698657, -0.24180427, 0.029855799, 0.24180387, 0.97031826, 0.0036826432, -0.029860113, 0.0036474764, 0.99954736, 0.004734598, 0.022685885, 0.06339261)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_28esd")
+metadata/_custom_type_script = "uid://cqsb0tc228kn7"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MannequinModel/Armature/Skeleton3D/Torso/Hurtbox" unique_id=924956126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11267066, 0)
+shape = SubResource("CapsuleShape3D_00bnk")
+
+[node name="UpperLeftArm" type="BoneAttachment3D" parent="MannequinModel/Armature/Skeleton3D" index="3" unique_id=18611068]
+bone_name = "upperarm_l"
+bone_idx = 8
+
+[node name="Hurtbox" type="Area3D" parent="MannequinModel/Armature/Skeleton3D/UpperLeftArm" unique_id=926299067]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_28esd")
+metadata/_custom_type_script = "uid://cqsb0tc228kn7"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MannequinModel/Armature/Skeleton3D/UpperLeftArm/Hurtbox" unique_id=1838949581]
+shape = SubResource("CapsuleShape3D_nrdt7")
+
+[node name="LowerLeftArm" type="BoneAttachment3D" parent="MannequinModel/Armature/Skeleton3D" index="4" unique_id=1599543202]
+bone_name = "lowerarm_l"
+bone_idx = 9
+
+[node name="Hurtbox" type="Area3D" parent="MannequinModel/Armature/Skeleton3D/LowerLeftArm" unique_id=1468049093]
+transform = Transform3D(1, 5.2180482e-15, 0, 1.37667655e-14, 1, 0, 7.1054274e-15, 0, 1, 1.1920929e-07, 0.23477703, -0.0040479153)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_28esd")
+metadata/_custom_type_script = "uid://cqsb0tc228kn7"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MannequinModel/Armature/Skeleton3D/LowerLeftArm/Hurtbox" unique_id=1039512755]
+shape = SubResource("CapsuleShape3D_nrdt7")
+
+[node name="UpperRightArm" type="BoneAttachment3D" parent="MannequinModel/Armature/Skeleton3D" index="5" unique_id=549115373]
+bone_name = "upperarm_r"
+bone_idx = 32
+
+[node name="Hurtbox" type="Area3D" parent="MannequinModel/Armature/Skeleton3D/UpperRightArm" unique_id=245494585]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_28esd")
+metadata/_custom_type_script = "uid://cqsb0tc228kn7"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MannequinModel/Armature/Skeleton3D/UpperRightArm/Hurtbox" unique_id=775437160]
+shape = SubResource("CapsuleShape3D_nrdt7")
+
+[node name="LowerRightArm" type="BoneAttachment3D" parent="MannequinModel/Armature/Skeleton3D" index="6" unique_id=1022412815]
+bone_name = "lowerarm_r"
+bone_idx = 33
+
+[node name="Hurtbox" type="Area3D" parent="MannequinModel/Armature/Skeleton3D/LowerRightArm" unique_id=1604238236]
+transform = Transform3D(1, 5.2180482e-15, 0, 1.37667655e-14, 1, 0, 7.1054274e-15, 0, 1, 1.1920929e-07, 0.23477703, -0.0040479153)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_28esd")
+metadata/_custom_type_script = "uid://cqsb0tc228kn7"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MannequinModel/Armature/Skeleton3D/LowerRightArm/Hurtbox" unique_id=152535335]
+shape = SubResource("CapsuleShape3D_nrdt7")
+
+[node name="ThighLeft" type="BoneAttachment3D" parent="MannequinModel/Armature/Skeleton3D" index="7" unique_id=1213696997]
+bone_name = "thigh_l"
+bone_idx = 55
+
+[node name="Hurtbox" type="Area3D" parent="MannequinModel/Armature/Skeleton3D/ThighLeft" unique_id=1487053332]
+transform = Transform3D(1, 5.2180482e-15, 0, 1.37667655e-14, 1, 0, 7.1054274e-15, 0, 1, 1.1920929e-07, 0.23477703, -0.0040479153)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_28esd")
+metadata/_custom_type_script = "uid://cqsb0tc228kn7"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MannequinModel/Armature/Skeleton3D/ThighLeft/Hurtbox" unique_id=888496118]
+shape = SubResource("CapsuleShape3D_nrdt7")
+
+[node name="ThighRight" type="BoneAttachment3D" parent="MannequinModel/Armature/Skeleton3D" index="8" unique_id=310622198]
+bone_name = "thigh_r"
+bone_idx = 60
+
+[node name="Hurtbox" type="Area3D" parent="MannequinModel/Armature/Skeleton3D/ThighRight" unique_id=93520475]
+transform = Transform3D(1, 5.2180482e-15, 0, 1.37667655e-14, 1, 0, 7.1054274e-15, 0, 1, 1.1920929e-07, 0.23477703, -0.0040479153)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_28esd")
+metadata/_custom_type_script = "uid://cqsb0tc228kn7"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MannequinModel/Armature/Skeleton3D/ThighRight/Hurtbox" unique_id=709711843]
+shape = SubResource("CapsuleShape3D_nrdt7")
+
+[node name="CalfLeft" type="BoneAttachment3D" parent="MannequinModel/Armature/Skeleton3D" index="9" unique_id=1619672297]
+bone_name = "calf_l"
+bone_idx = 56
+
+[node name="Hurtbox" type="Area3D" parent="MannequinModel/Armature/Skeleton3D/CalfLeft" unique_id=2074273219]
+transform = Transform3D(1, 5.2180482e-15, 0, 1.37667655e-14, 1, 0, 7.1054274e-15, 0, 1, 1.1920929e-07, 0.23477703, -0.0040479153)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_28esd")
+metadata/_custom_type_script = "uid://cqsb0tc228kn7"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MannequinModel/Armature/Skeleton3D/CalfLeft/Hurtbox" unique_id=852074757]
+shape = SubResource("CapsuleShape3D_nrdt7")
+
+[node name="CalfRight" type="BoneAttachment3D" parent="MannequinModel/Armature/Skeleton3D" index="10" unique_id=1815625476]
+bone_name = "calf_r"
+bone_idx = 61
+
+[node name="Hurtbox" type="Area3D" parent="MannequinModel/Armature/Skeleton3D/CalfRight" unique_id=152202636]
+transform = Transform3D(1, 5.2180482e-15, 0, 1.37667655e-14, 1, 0, 7.1054274e-15, 0, 1, 1.1920929e-07, 0.23477703, -0.0040479153)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_28esd")
+metadata/_custom_type_script = "uid://cqsb0tc228kn7"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MannequinModel/Armature/Skeleton3D/CalfRight/Hurtbox" unique_id=1378336093]
+shape = SubResource("CapsuleShape3D_nrdt7")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MannequinModel" unique_id=1024922006]
+libraries/UAL1_RM = ExtResource("7_qhry4")
+libraries/UAL2_RM = ExtResource("7_5li8e")
+autoplay = &"UAL2/Zombie_Idle"
+
+[node name="AnimationTree" type="AnimationTree" parent="MannequinModel" unique_id=995534617]
+root_motion_track = NodePath("Armature/Skeleton3D:root")
+tree_root = SubResource("AnimationNodeStateMachine_00bnk")
+anim_player = NodePath("../AnimationPlayer")
+parameters/Jog/TimeScale/scale = 0.7000000000000028
+parameters/Jog/Blend2/blend_amount = 1.0
+"parameters/Jog/TimeScale 2/scale" = 1.0
+parameters/Walk/TimeScale/scale = 2.0
+
+[editable path="MannequinModel"]

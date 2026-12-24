@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://dlg2eci7n48mi"]
+
+[ext_resource type="Script" uid="uid://c8d07atc13t5j" path="res://scripts/evil_cube.gd" id="1_2w5ev"]
+[ext_resource type="Texture2D" uid="uid://bq3exqolcfvff" path="res://assets/sprites/kanye.png" id="2_oraui"]
+[ext_resource type="Script" uid="uid://d3akq32m2nh2d" path="res://scripts/health_component.gd" id="3_ek3m0"]
+[ext_resource type="PackedScene" uid="uid://dcwga6gs5hkdc" path="res://scenes/health_bar.tscn" id="4_kuks5"]
+[ext_resource type="Script" uid="uid://b2ecm2uj0qnr2" path="res://scripts/components/enemy_AI.gd" id="5_nd87t"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_01pi1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kuks5"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+grow = true
+grow_amount = 0.01
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oohm0"]
+next_pass = SubResource("StandardMaterial3D_kuks5")
+shading_mode = 0
+stencil_mode = 1
+stencil_flags = 2
+
+[sub_resource type="SphereMesh" id="SphereMesh_w467c"]
+material = SubResource("StandardMaterial3D_oohm0")
+radius = 0.2
+height = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w467c"]
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+stencil_flags = 2
+
+[sub_resource type="SphereMesh" id="SphereMesh_nd87t"]
+material = SubResource("StandardMaterial3D_w467c")
+radius = 0.1
+height = 0.2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2w5ev"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_je8sk"]
+radius = 8.0
+
+[node name="EvilCube" type="CharacterBody3D" unique_id=447561106]
+script = ExtResource("1_2w5ev")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2107733473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_01pi1")
+
+[node name="Eyes" type="Node3D" parent="MeshInstance3D" unique_id=267437027]
+
+[node name="Right" type="Node3D" parent="MeshInstance3D/Eyes" unique_id=731173999]
+
+[node name="Sclera" type="MeshInstance3D" parent="MeshInstance3D/Eyes/Right" unique_id=1562769745]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0, -0.347)
+mesh = SubResource("SphereMesh_w467c")
+
+[node name="Pupil" type="MeshInstance3D" parent="MeshInstance3D/Eyes/Right/Sclera" unique_id=2146328181]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00079223514, 0, -0.11526993)
+mesh = SubResource("SphereMesh_nd87t")
+
+[node name="Left" type="Node3D" parent="MeshInstance3D/Eyes" unique_id=437168749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49493182, 0, 0)
+
+[node name="Sclera" type="MeshInstance3D" parent="MeshInstance3D/Eyes/Left" unique_id=1423753722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0, -0.347)
+mesh = SubResource("SphereMesh_w467c")
+
+[node name="Pupil" type="MeshInstance3D" parent="MeshInstance3D/Eyes/Left/Sclera" unique_id=1338547328]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0010049641, 0, -0.11526993)
+mesh = SubResource("SphereMesh_nd87t")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1643458622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_2w5ev")
+
+[node name="DetectionArea" type="Area3D" parent="." unique_id=254395118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionArea" unique_id=634806713]
+shape = SubResource("SphereShape3D_je8sk")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1258614427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+visible = false
+billboard = 2
+texture = ExtResource("2_oraui")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1791058133]
+script = ExtResource("3_ek3m0")
+metadata/_custom_type_script = "uid://d3akq32m2nh2d"
+
+[node name="HealthBar" parent="." unique_id=902422071 instance=ExtResource("4_kuks5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3717581, 0)
+
+[node name="EnemyAIComponent" type="Node" parent="." unique_id=584254688]
+script = ExtResource("5_nd87t")
+metadata/_custom_type_script = "uid://b2ecm2uj0qnr2"

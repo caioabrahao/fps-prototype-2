@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cwjal4sqd7ud2"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_je8sk"]
+light_mode = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_48h74"]
+outline_size = 2
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.29411766)
+
+[node name="DamagePopup" type="Label" unique_id=1915484200]
+material = SubResource("CanvasItemMaterial_je8sk")
+offset_right = 40.0
+offset_bottom = 23.0
+label_settings = SubResource("LabelSettings_48h74")
+horizontal_alignment = 1
+vertical_alignment = 1

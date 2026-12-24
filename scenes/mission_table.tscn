@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://dxthfunlb1p2u"]
+
+[ext_resource type="Script" uid="uid://d20hmcs6mwa04" path="res://scripts/mission_table.gd" id="1_3nnjl"]
+[ext_resource type="Material" uid="uid://cta8yoefjnosw" path="res://assets/materials/prototype/purple_checkered.tres" id="2_7wci6"]
+[ext_resource type="Script" uid="uid://dsxbquy6jpvoj" path="res://scripts/GUI/mission_menu_layer.gd" id="3_f46eg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0s8qj"]
+size = Vector3(1.2, 0.4, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tyek3"]
+material = ExtResource("2_7wci6")
+size = Vector3(1.2, 0.4, 1)
+
+[node name="MissionTable" type="StaticBody3D" unique_id=1311362853]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("1_3nnjl")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=26181716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+visible = false
+billboard = 1
+text = "Press E to use"
+font_size = 24
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1914322517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("BoxShape3D_0s8qj")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1488788699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+mesh = SubResource("BoxMesh_tyek3")
+
+[node name="MissionMenuLayer" type="CanvasLayer" parent="." unique_id=339728723]
+process_mode = 3
+layer = 15
+script = ExtResource("3_f46eg")
+
+[node name="MissionScreen" type="Control" parent="MissionMenuLayer" unique_id=1979965023]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="MissionMenuLayer/MissionScreen" unique_id=259929322]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.33333334)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MissionMenuLayer/MissionScreen" unique_id=200297485]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="MissionMenuLayer/MissionScreen/VBoxContainer" unique_id=316999673]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 32
+text = "SELECT YOUR MISSION"
+
+[node name="Mission1" type="Button" parent="MissionMenuLayer/MissionScreen/VBoxContainer" unique_id=303743444]
+layout_mode = 2
+text = "Prototype Mission 1"

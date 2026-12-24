@@ -1,0 +1,194 @@
+[gd_scene format=3 uid="uid://cshtfnimiooe5"]
+
+[ext_resource type="Material" uid="uid://clp1jccogjwv3" path="res://assets/materials/prototype/dark_grid.tres" id="1_f2or1"]
+[ext_resource type="Script" uid="uid://d24hdp25b2sbl" path="res://scripts/prototype_map.gd" id="1_sphu8"]
+[ext_resource type="Material" uid="uid://bivdtjw5g3gu1" path="res://assets/materials/prototype/white_wall.tres" id="3_sphu8"]
+[ext_resource type="Material" uid="uid://b22af8c2allm5" path="res://assets/materials/prototype/wall_orange.tres" id="4_dlhhi"]
+[ext_resource type="Texture2D" uid="uid://mil67ravuhuy" path="res://assets/textures/prototype_textures/Green/texture_01.png" id="5_jxluk"]
+[ext_resource type="PackedScene" uid="uid://g2kgmtkwrd0b" path="res://scenes/dummy.tscn" id="6_yr4am"]
+[ext_resource type="PackedScene" uid="uid://cfx2suqfx365d" path="res://scenes/kill_void.tscn" id="7_n02cb"]
+[ext_resource type="PackedScene" uid="uid://dlg2eci7n48mi" path="res://scenes/evil_cube.tscn" id="8_jn6d5"]
+[ext_resource type="PackedScene" uid="uid://sugyx3rrx3b2" path="res://scenes/characters/manequin.tscn" id="9_7gcrh"]
+[ext_resource type="PackedScene" uid="uid://dxthfunlb1p2u" path="res://scenes/mission_table.tscn" id="10_6o0f2"]
+[ext_resource type="PackedScene" uid="uid://bd2o2c4bap0p4" path="res://scenes/characters/sniper_npc.tscn" id="11_rxeuy"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_txedj"]
+
+[sub_resource type="Sky" id="Sky_23uf4"]
+sky_material = SubResource("ProceduralSkyMaterial_txedj")
+
+[sub_resource type="Environment" id="Environment_jxluk"]
+background_mode = 2
+sky = SubResource("Sky_23uf4")
+ambient_light_source = 3
+tonemap_mode = 4
+ssao_enabled = true
+glow_enabled = true
+fog_mode = 1
+fog_density = 1.0
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_5li8e"]
+vertices = PackedVector3Array(-12.5, 1.3, 4.75, -11.25, 1.05, 4.5, -11.25, 1.05, 0.5, -12.5, 1.3, 0, -33.5, 1.3, 9.5, -12.5, 1.3, 9.5, -12.5, 1.3, -15.5, -33.5, 1.3, -15.5, -1.25, 0.3, -11.5, 0.5, 0.3, -11.5, 0.5, 0.3, -15.5, -11.25, 0.3, -9.75, -1.5, 0.3, -10, -11.25, 0.3, -15.5, 2.75, 0.3, -11.25, 9.5, 0.3, -15.5, 2.5, 0.3, -4.5, 9.5, 0.3, -4.25, -0.5, 2.3, -10.5, -0.5, 2.3, -9.5, 0.5, 2.3, -9.5, 0.5, 2.3, -10.5, -10.25, 0.3, -0.25, -7.5, 0.3, -0.25, -7.25, 0.3, -1.5, 0.5, 0.3, -4.75, 0.5, 0.3, -8.25, -1.25, 0.3, -8.25, -5.75, 0.3, -1.5, -11.25, 0.3, -0.5, -0.5, 2.8, -8.5, -0.5, 2.8, -5.5, 0.5, 2.8, -5.5, 0.5, 2.8, -8.5, 2.25, 0.3, 0, 1.75, 0.3, 0.25, 2.5, 0.3, 0.5, 2, 0.3, -2, 9.5, 0.3, 0.5, -5.25, 0.3, -1.25, -5.25, 0.3, -0.5, 1, 0.3, -0.75, 1, 0.3, -1.75, 0.75, 0.3, -4.25, -5.25, 0.3, 8.25, -6.5, 0.3, 8.75, -6.5, 0.3, 9.5, 2.5, 0.3, 9.5, 1, 0.3, 0, -7.5, 0.3, 8.5, -11.25, 0.3, 9.5, -10.25, 0.55, 0.5, -10.25, 0.3, 5.75, -11.25, 0.3, 5.75, -10.25, 0.55, 4.75, 9.5, 0.3, 9.5, -0.5, 1.8, 10.5, -0.5, 1.8, 11.5, 0.5, 1.8, 11.5, 0.5, 1.8, 10.5, 2.5, 2.8, 11.5, 2.5, 2.8, 12.5, 3.5, 2.8, 12.5, 3.5, 2.8, 11.5, 1.5, 3.8, 15.5, 1.5, 3.8, 16.5, 2.5, 3.8, 16.5, 2.5, 3.8, 15.5, -10.5, 2.3, 24.75, -8, 2.3, 24.5, -8, 2.3, 19.5, -27.5, 2.3, 29.75, -10.5, 2.3, 29.75, -27.5, 2.3, 19.5, -5.25, 2.3, 24.75, -5.25, 2.3, 28.75, 9.5, 2.3, 29, 9.5, 2.3, 19.5, 2.5, 4.8, 19.5, 2.5, 4.8, 20.5, 3.5, 4.8, 20.5, 3.5, 4.8, 19.5, -7.25, 3.3, 29.75, -6.5, 3.3, 29.5, -6.5, 3.3, 25.5, -9.5, 3.3, 25.5, -9.5, 2.55, 31.75, -9.5, 3.3, 29.25, -11, 2.3, 44.5, -5.75, 2.3, 44.5, -7.25, 2.55, 31.75, -6.25, 2.3, 31.5, -10.5, 2.3, 31.5, -5.25, 2.3, 30.25, -6.25, 2.3, 30.75, 9.5, 2.3, 44.5, -27.5, 2.3, 44.5)
+polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(2, 0, 3), PackedInt32Array(3, 0, 4), PackedInt32Array(0, 5, 4), PackedInt32Array(6, 3, 7), PackedInt32Array(7, 3, 4), PackedInt32Array(10, 9, 8), PackedInt32Array(8, 12, 11), PackedInt32Array(11, 13, 8), PackedInt32Array(8, 13, 10), PackedInt32Array(9, 10, 14), PackedInt32Array(14, 10, 15), PackedInt32Array(16, 14, 17), PackedInt32Array(17, 14, 15), PackedInt32Array(21, 20, 18), PackedInt32Array(18, 20, 19), PackedInt32Array(24, 23, 22), PackedInt32Array(26, 25, 27), PackedInt32Array(27, 25, 28), PackedInt32Array(27, 28, 24), PackedInt32Array(22, 29, 24), PackedInt32Array(24, 29, 11), PackedInt32Array(24, 11, 27), PackedInt32Array(27, 11, 12), PackedInt32Array(33, 32, 30), PackedInt32Array(30, 32, 31), PackedInt32Array(36, 35, 34), PackedInt32Array(34, 37, 36), PackedInt32Array(36, 37, 16), PackedInt32Array(36, 16, 17), PackedInt32Array(36, 17, 38), PackedInt32Array(40, 39, 41), PackedInt32Array(41, 39, 42), PackedInt32Array(42, 43, 37), PackedInt32Array(37, 43, 16), PackedInt32Array(43, 42, 25), PackedInt32Array(25, 42, 39), PackedInt32Array(25, 39, 28), PackedInt32Array(45, 44, 46), PackedInt32Array(46, 44, 47), PackedInt32Array(40, 41, 48), PackedInt32Array(40, 48, 35), PackedInt32Array(35, 36, 40), PackedInt32Array(40, 36, 44), PackedInt32Array(44, 36, 47), PackedInt32Array(45, 46, 49), PackedInt32Array(49, 46, 50), PackedInt32Array(51, 22, 23), PackedInt32Array(53, 52, 50), PackedInt32Array(50, 52, 49), PackedInt32Array(51, 23, 54), PackedInt32Array(54, 23, 49), PackedInt32Array(49, 52, 54), PackedInt32Array(2, 51, 1), PackedInt32Array(1, 51, 54), PackedInt32Array(36, 38, 47), PackedInt32Array(47, 38, 55), PackedInt32Array(59, 58, 56), PackedInt32Array(56, 58, 57), PackedInt32Array(63, 62, 60), PackedInt32Array(60, 62, 61), PackedInt32Array(67, 66, 64), PackedInt32Array(64, 66, 65), PackedInt32Array(70, 69, 68), PackedInt32Array(68, 72, 71), PackedInt32Array(70, 68, 73), PackedInt32Array(73, 68, 71), PackedInt32Array(74, 69, 70), PackedInt32Array(76, 75, 74), PackedInt32Array(70, 77, 74), PackedInt32Array(74, 77, 76), PackedInt32Array(81, 80, 78), PackedInt32Array(78, 80, 79), PackedInt32Array(84, 83, 82), PackedInt32Array(86, 87, 82), PackedInt32Array(82, 87, 85), PackedInt32Array(82, 85, 84), PackedInt32Array(86, 90, 88), PackedInt32Array(88, 90, 89), PackedInt32Array(86, 82, 90), PackedInt32Array(90, 91, 89), PackedInt32Array(86, 88, 92), PackedInt32Array(94, 93, 91), PackedInt32Array(91, 93, 89), PackedInt32Array(89, 93, 95), PackedInt32Array(95, 93, 76), PackedInt32Array(93, 75, 76), PackedInt32Array(92, 88, 72), PackedInt32Array(72, 88, 96), PackedInt32Array(72, 96, 71)]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jxluk"]
+albedo_texture = ExtResource("5_jxluk")
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[node name="Map" type="Node3D" unique_id=489426682]
+script = ExtResource("1_sphu8")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1911657677]
+environment = SubResource("Environment_jxluk")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=541870805]
+transform = Transform3D(1, 0, 0, 0, 0.7840468, 0.6207019, 0, -0.6207019, 0.7840468, 0, 0, 0)
+light_color = Color(0.98784333, 0.9058978, 0.880345, 1)
+shadow_enabled = true
+
+[node name="PlayerSpawn" type="Marker3D" parent="." unique_id=1787904236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7813587, 0.24778223, -2.8516827)
+
+[node name="Dummy" parent="." unique_id=1066969965 instance=ExtResource("6_yr4am")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.777938, -0.00016789138, 6.5699763)
+
+[node name="Dummy2" parent="." unique_id=319142516 instance=ExtResource("6_yr4am")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.777938, -0.00016789138, 6.5699763)
+
+[node name="Dummy3" parent="." unique_id=1402186538 instance=ExtResource("6_yr4am")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.777938, -0.00016789138, 6.5699763)
+
+[node name="Timer" type="Timer" parent="." unique_id=1081899756]
+wait_time = 1.5
+
+[node name="MapCamera" type="Camera3D" parent="." unique_id=938000359]
+transform = Transform3D(0.41261423, -0.016609332, -0.9107544, 7.450581e-09, 0.99983376, -0.018233899, 0.9109058, 0.0075235516, 0.41254562, -10.805596, 6.12516, 7.3414373)
+
+[node name="KillVoid" parent="." unique_id=647544874 instance=ExtResource("7_n02cb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -25, 0)
+
+[node name="EvilCube" parent="." unique_id=447561106 instance=ExtResource("8_jn6d5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.49919, 1.9000001, 2.9306211)
+
+[node name="Manequin" parent="." unique_id=1891093616 instance=ExtResource("9_7gcrh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 24)
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=154460278]
+navigation_mesh = SubResource("NavigationMesh_5li8e")
+
+[node name="WorldCombiner" type="CSGCombiner3D" parent="NavigationRegion3D" unique_id=278953172]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="NavigationRegion3D/WorldCombiner" unique_id=1157390671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.1, -3)
+size = Vector3(22, 0.2, 26)
+material = ExtResource("1_f2or1")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="NavigationRegion3D/WorldCombiner" unique_id=806962891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1.9000001, 32)
+size = Vector3(38, 0.2, 26)
+material = ExtResource("1_f2or1")
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="NavigationRegion3D/WorldCombiner" unique_id=1797663424]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 0.9, -3)
+size = Vector3(22, 0.2, 26)
+material = ExtResource("1_f2or1")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="NavigationRegion3D/WorldCombiner" unique_id=143281846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1, -1)
+size = Vector3(0.2, 2, 1)
+material = ExtResource("3_sphu8")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="NavigationRegion3D/WorldCombiner" unique_id=129273795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 3)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="NavigationRegion3D/WorldCombiner/CSGCombiner3D" unique_id=852493106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.25, 4.5)
+size = Vector3(1, 0.5, 1)
+material = ExtResource("4_dlhhi")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="NavigationRegion3D/WorldCombiner/CSGCombiner3D" unique_id=1035359094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.5, 2.5)
+material = ExtResource("4_dlhhi")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="NavigationRegion3D/WorldCombiner/CSGCombiner3D" unique_id=1524359166]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.75, 0.5)
+size = Vector3(1, 1.5, 1)
+material = ExtResource("4_dlhhi")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="NavigationRegion3D/WorldCombiner/CSGCombiner3D" unique_id=1619416860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.5, 24.5)
+size = Vector3(4, 1, 5)
+material = ExtResource("4_dlhhi")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="NavigationRegion3D/WorldCombiner/CSGCombiner3D" unique_id=1509203457]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 1, -1.5)
+size = Vector3(1, 2, 1)
+material = ExtResource("4_dlhhi")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="NavigationRegion3D/WorldCombiner/CSGCombiner3D" unique_id=1649111330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 1.5, -3.5)
+size = Vector3(1, 3, 1)
+material = ExtResource("4_dlhhi")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="NavigationRegion3D/WorldCombiner" unique_id=328209564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, -6)
+size = Vector3(2, 0.5, 2)
+material = ExtResource("4_dlhhi")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="NavigationRegion3D/WorldCombiner" unique_id=1014233370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 11)
+size = Vector3(2, 0.2, 2)
+material = ExtResource("4_dlhhi")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="NavigationRegion3D/WorldCombiner" unique_id=1746635545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2.25, 12)
+size = Vector3(2, 0.2, 2)
+material = ExtResource("4_dlhhi")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="NavigationRegion3D/WorldCombiner" unique_id=321493661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3.25, 16)
+size = Vector3(2, 0.2, 2)
+material = ExtResource("4_dlhhi")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="NavigationRegion3D/WorldCombiner" unique_id=455465615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 4.25, 20)
+size = Vector3(2, 0.2, 2)
+material = ExtResource("4_dlhhi")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="NavigationRegion3D/WorldCombiner" unique_id=801807577]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, -8)
+material_override = ExtResource("3_sphu8")
+size = Vector3(2, 0.5, 2)
+material = ExtResource("4_dlhhi")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="NavigationRegion3D/WorldCombiner" unique_id=1829492609]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, -10)
+material_override = ExtResource("3_sphu8")
+size = Vector3(2, 0.5, 2)
+material = ExtResource("4_dlhhi")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="NavigationRegion3D/WorldCombiner" unique_id=397361883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1.5, -8)
+material_override = ExtResource("3_sphu8")
+size = Vector3(1, 3, 6)
+material = SubResource("StandardMaterial3D_jxluk")
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="NavigationRegion3D/WorldCombiner" unique_id=1997735922]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -10, 0, -8.742278e-08)
+polygon = PackedVector2Array(0, 0, 2, 0, 2, 1)
+depth = 5.0
+material = ExtResource("3_sphu8")
+
+[node name="CSGPolygon3D4" type="CSGPolygon3D" parent="NavigationRegion3D/WorldCombiner" unique_id=119007790]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.999997, 2, 32)
+polygon = PackedVector2Array(0, 0, 2, 0, 2, 1)
+depth = 3.0
+material = ExtResource("3_sphu8")
+
+[node name="MissionTable" parent="." unique_id=117769657 instance=ExtResource("10_6o0f2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 1, -12)
+
+[node name="SniperNPC" parent="." unique_id=1354550836 instance=ExtResource("11_rxeuy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7182407, 0, -11.727219)

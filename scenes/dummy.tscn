@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://g2kgmtkwrd0b"]
+
+[ext_resource type="Script" uid="uid://bscnn7k0e0r0m" path="res://scenes/dummy.gd" id="1_k5f3b"]
+[ext_resource type="Script" uid="uid://d3akq32m2nh2d" path="res://scripts/health_component.gd" id="1_kre8v"]
+[ext_resource type="PackedScene" uid="uid://dcwga6gs5hkdc" path="res://scenes/health_bar.tscn" id="3_6m2ry"]
+[ext_resource type="PackedScene" uid="uid://7dgs1uv7nign" path="res://scenes/rifle.tscn" id="4_w4gkx"]
+[ext_resource type="Script" uid="uid://cqsb0tc228kn7" path="res://scripts/hurtbox.gd" id="5_fva3d"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_k5f3b"]
+size = Vector3(0.58984375, 1.2, 0.55371094)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tuyoq"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_6m2ry"]
+size = Vector3(0.58984375, 0.5588379, 0.55371094)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fjrip"]
+radius = 0.4
+height = 1.8
+
+[node name="Dummy" type="CharacterBody3D" unique_id=1066969965]
+collision_layer = 4
+script = ExtResource("1_k5f3b")
+
+[node name="BodyMesh" type="MeshInstance3D" parent="." unique_id=1695483282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5858903, 0)
+mesh = SubResource("BoxMesh_k5f3b")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=994594064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_tuyoq")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1082463835]
+script = ExtResource("1_kre8v")
+metadata/_custom_type_script = "uid://d3akq32m2nh2d"
+
+[node name="HealthBar" parent="." unique_id=902422071 instance=ExtResource("3_6m2ry")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9972225, 0)
+
+[node name="Head" type="Node3D" parent="." unique_id=357644653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="WeaponHolder" type="Node3D" parent="Head" unique_id=1177546909]
+
+[node name="Rifle" parent="Head/WeaponHolder" unique_id=281521556 instance=ExtResource("4_w4gkx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3994341, -0.5215777, -0.37556064)
+
+[node name="RayCast3D" type="RayCast3D" parent="Head" unique_id=570675529]
+target_position = Vector3(0, 1.6, -100)
+collision_mask = 7
+
+[node name="HeadMesh" type="MeshInstance3D" parent="Head" unique_id=690354598]
+transform = Transform3D(0.69125676, 0, 0, 0, 0.7246926, 0, 0, 0, 0.705672, 0, 0.034728646, 0)
+mesh = SubResource("BoxMesh_6m2ry")
+
+[node name="Hurtbox" type="Area3D" parent="." unique_id=756101840]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("5_fva3d")
+metadata/_custom_type_script = "uid://cqsb0tc228kn7"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox" unique_id=870320990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.90000004, 0)
+shape = SubResource("CapsuleShape3D_fjrip")

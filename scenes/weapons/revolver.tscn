@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://dbiw823lkv23i"]
+
+[ext_resource type="PackedScene" uid="uid://bwha201c3mbuo" path="res://assets/models/Low Poly Wild West Guns/Revolvers/Rigged/Colt Revolver.fbx" id="1_mrorv"]
+[ext_resource type="Script" uid="uid://cdhknp8tsm31d" path="res://scripts/revolver.gd" id="1_r2l5f"]
+[ext_resource type="Texture2D" uid="uid://bxboac1l1qfrk" path="res://assets/sprites/muzzle_flash.png" id="2_r2l5f"]
+[ext_resource type="Script" uid="uid://dmfim0p4tfg45" path="res://scripts/revolver_audio_player.gd" id="4_y8ai0"]
+
+[sub_resource type="Animation" id="Animation_r2l5f"]
+length = 0.001
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Colt Revolver/Armature/Skeleton3D:Bone.003")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -0.6270143, 9.2864965e-08, -7.4745905e-08, 0.7790078)
+tracks/1/type = "position_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Colt Revolver/Armature/Skeleton3D:Bone")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 5.1468674e-20, -0.00040218607, -0.00084823894)
+
+[sub_resource type="Animation" id="Animation_y8ai0"]
+resource_name = "cycle"
+length = 0.3
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Colt Revolver/Armature/Skeleton3D:Bone.003")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -0.6270143, 9.2864965e-08, -7.4745905e-08, 0.7790078, 0.3, 1, -0.54301023, 0.389504, -0.31350723, 0.6746405)
+
+[sub_resource type="Animation" id="Animation_m70vx"]
+resource_name = "reload"
+length = 2.1
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Colt Revolver/Armature/Skeleton3D:Bone.003")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -0.6270143, 9.2864965e-08, -7.47459e-08, 0.7790078, 0.1, 1, -0.6270143, 9.2864965e-08, -7.47459e-08, 0.7790078, 0.20000002, 1, -0.56784374, -0.33035067, 0.26589543, 0.7054938, 0.4, 1, -0.56784374, -0.33035067, 0.26589543, 0.7054938, 0.5, 1, -0.40492597, -0.59477746, 0.47872946, 0.50308335, 0.7, 1, -0.40492597, -0.59477746, 0.47872946, 0.50308335, 0.8, 1, 0.23045182, 0.7244837, -0.5831285, -0.2863153, 1, 1, 0.23045182, 0.7244837, -0.5831285, -0.2863153, 1.1, 1, -0.00958128, 0.7789168, -0.6269411, 0.0119038075, 1.3000001, 1, -0.00958128, 0.7789168, -0.6269411, 0.0119038075, 1.4, 1, -0.36141488, 0.6365766, -0.51237315, 0.44902486, 1.6000001, 1, -0.36141488, 0.6365766, -0.51237315, 0.44902486, 1.7, 1, -0.56037706, 0.34947813, -0.28129092, 0.69621694, 1.9000001, 1, -0.56037706, 0.34947813, -0.28129092, 0.69621694, 2.1, 1, -0.23468193, 0.7223846, -0.5814391, 0.29157072)
+tracks/1/type = "position_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Colt Revolver/Armature/Skeleton3D:Bone.003")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, -1.6612305e-20, 0.0013494983, -0.00044312567, 0.1, 1, -1.6612305e-20, 0.0013494983, -0.00044312567, 0.20000002, 1, -0.00038754183, 0.0013494984, -0.0004431257, 1.9, 1, -0.00038754183, 0.0013494984, -0.0004431257, 2.1, 1, -1.6612305e-20, 0.0013494983, -0.00044312567)
+tracks/2/type = "position_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Colt Revolver/Armature/Skeleton3D:Bone")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0.20000002, 1, 5.1468674e-20, -0.00040218607, -0.00084823894)
+tracks/3/type = "rotation_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Colt Revolver/Armature/Skeleton3D:Bone")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 0.6200881, 2.1087232e-24, 5.7345844e-17, 0.7845322, 0.20000002, 1, 0.455476, 0.15263069, -0.13301732, 0.86692095, 0.3, 1, 0.4406293, 0.15882665, -0.13891056, 0.8725387, 0.4, 1, 0.46415693, 0.14824216, -0.1275712, 0.8638913, 0.6, 1, 0.4406293, 0.15882665, -0.13891056, 0.8725387, 0.7, 1, 0.46415693, 0.14824216, -0.1275712, 0.8638913, 0.90000004, 1, 0.4406293, 0.15882665, -0.13891056, 0.8725387, 1, 1, 0.46415693, 0.14824216, -0.1275712, 0.8638913, 1.2, 1, 0.4406293, 0.15882665, -0.13891056, 0.8725387, 1.3, 1, 0.46415693, 0.14824216, -0.1275712, 0.8638913, 1.5000001, 1, 0.4406293, 0.15882665, -0.13891056, 0.8725387, 1.6, 1, 0.46415693, 0.14824216, -0.1275712, 0.8638913, 1.8000001, 1, 0.4406293, 0.15882665, -0.13891056, 0.8725387, 1.8333334, 1, 0.46415693, 0.14824216, -0.1275712, 0.8638913, 1.9, 1, 0.455476, 0.15263069, -0.13301732, 0.86692095, 2.1, 1, 0.6200881, 2.1087232e-24, 5.7345844e-17, 0.7845322)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_m70vx"]
+_data = {
+&"RESET": SubResource("Animation_r2l5f"),
+&"cycle": SubResource("Animation_y8ai0"),
+&"reload": SubResource("Animation_m70vx")
+}
+
+[node name="Revolver" type="Node3D" unique_id=1294819372]
+script = ExtResource("1_r2l5f")
+
+[node name="Colt Revolver" parent="." unique_id=515499699 instance=ExtResource("1_mrorv")]
+
+[node name="Skeleton3D" parent="Colt Revolver/Armature" parent_id_path=PackedInt32Array(515499699, 692330739) index="0" unique_id=237606860]
+bones/0/scale = Vector3(0.9999999, 0.9999999, 0.99999994)
+bones/3/rotation = Quaternion(-0.6270143, 9.286497e-08, -7.4745905e-08, 0.7790078)
+bones/3/scale = Vector3(1.0000007, 1.000002, 1.000001)
+
+[node name="Muzzle" type="Node3D" parent="." unique_id=999016587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0009088218, 0.14665514, -0.1834422)
+
+[node name="Sprite3D" type="Sprite3D" parent="Muzzle" unique_id=602415632]
+visible = false
+pixel_size = 0.0005
+texture = ExtResource("2_r2l5f")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Muzzle" unique_id=2071888722]
+visible = false
+light_color = Color(1, 1, 0.84313726, 1)
+light_energy = 0.5
+omni_range = 1.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1419646351]
+libraries/ = SubResource("AnimationLibrary_m70vx")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=110176204]
+volume_db = -20.0
+bus = &"SFX"
+area_mask = 1
+script = ExtResource("4_y8ai0")
+
+[editable path="Colt Revolver"]

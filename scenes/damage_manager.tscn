@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://2ahoioauy0w2"]
+
+[ext_resource type="Script" uid="uid://doxu7qkgsmspp" path="res://scripts/damage_manager.gd" id="1_je8sk"]
+
+[node name="DamageManager" type="CanvasLayer" unique_id=232827461]
+layer = 10
+script = ExtResource("1_je8sk")
